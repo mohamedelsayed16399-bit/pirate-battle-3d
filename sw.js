@@ -1,13 +1,13 @@
 // service worker — pirate-battle-3d
 // الشل (index.html والملفات المحلية) من الكاش، وأصول الـCDN المعروفة
-// (Three.js 0.160.0 + نماذج GLB) بتتخزن runtime بعد أول تحميل وتتقدم cache-first بعد كده،
+// (Three.js 0.160.0) بتتخزن runtime بعد أول تحميل وتتقدم cache-first بعد كده،
 // فاللعبة تشتغل أوفلاين بعد أول مرة. أول مرة يحتاج إنترنت.
 // إصلاح 2026-12-06: إضافة تخزين runtime للـCDN (كان الأوفلاين بيفشل رغم ادعاء PWA) + رفع إصدار الكاش.
-const CACHE = 'pirate-battle-3d-v5';
+const CACHE = 'pirate-battle-3d-v6';
 const CDN_CACHE = 'pirate-battle-3d-cdn-v1';
 const KEEP = [CACHE, CDN_CACHE];
-const CORE = ['./', './index.html'];
-const CDN_PREFIXES = ['https://cdn.jsdelivr.net/npm/three@0.160.0/', 'https://cdn.jsdelivr.net/gh/Papyszoo/CC0-Public-Domain-Models@main/'];
+const CORE = ['./', './index.html', './models/ship_pirate_medium.glb', './models/ship_small.glb', './models/ship_medium.glb', './models/ship_pirate_large.glb', './models/ship_ghost.glb', './models/rocks_a.glb', './models/rocks_b.glb', './models/rocks_c.glb', './models/palm_bend.glb', './models/patch_sand.glb', './models/tower_complete_small.glb'];
+const CDN_PREFIXES = ['https://cdn.jsdelivr.net/npm/three@0.160.0/'];
 function isCDN(url) {
   return CDN_PREFIXES.some(function (p) { return url.indexOf(p) === 0; });
 }
