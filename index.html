@@ -34,6 +34,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
 const $=i=>document.getElementById(i);
+// ⚠️ اعتماد خارجي غير مثبّت: النماذج بتتحمل من مستودع طرف ثالث على فرع @main (Papyszoo/CC0-Public-Domain-Models) — أي تغيير هناك ممكن يكسر اللعبة. التثبيت على commit SHA معيّن يحتاج قرار المالك (لا يمكن اختراع SHA). الـSW بيخزّن النماذج runtime بعد أول تحميل ناجح.
 const CDN='https://cdn.jsdelivr.net/gh/Papyszoo/CC0-Public-Domain-Models@main/packs/kenney-pirate-kit/models/';
 const FILES={me:'ship_pirate_medium',small:'ship_small',med:'ship_medium',large:'ship_pirate_large',ghost:'ship_ghost',rocksA:'rocks_a',rocksB:'rocks_b',rocksC:'rocks_c',palm:'palm_bend',sand:'patch_sand',tower:'tower_complete_small'};
 const M={};let loaded=0;const keys=Object.keys(FILES);
@@ -46,7 +47,7 @@ const sun=new THREE.DirectionalLight(0xfff0d0,2.2);sun.castShadow=true;sun.shado
 function norm(g,len,face=0){const b=new THREE.Box3().setFromObject(g);const mx=Math.max(b.max.x-b.min.x,b.max.z-b.min.z);const s=len/mx;g.scale.setScalar(s);const b2=new THREE.Box3().setFromObject(g);const c=b2.getCenter(new THREE.Vector3());g.position.set(-c.x,-b2.min.y*0+(-.3),-c.z);const w=new THREE.Group(),i=new THREE.Group();i.add(g);i.rotation.y=face;w.add(i);w.inner=i;g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});return w}
 const mk=(k,len,face)=>norm(skClone(M[k].scene),len,face);
 const ld=new GLTFLoader();
-Promise.all(keys.map(k=>new Promise((res,rej)=>ld.load(CDN+FILES[k]+'/'+FILES[k]+'.glb',g=>{M[k]=g;$('bar').firstChild.style.width=(++loaded/keys.length*100)+'%';res()},undefined,e=>rej(k))))).then(()=>{build();$('go').disabled=false;$('go').textContent='ابدأ المعركة'}).catch(k=>{$('go').textContent='فشل تحميل: '+k});
+Promise.allSettled(keys.map(k=>new Promise((res,rej)=>ld.load(CDN+FILES[k]+'/'+FILES[k]+'.glb',g=>{M[k]=g;$('bar').firstChild.style.width=(++loaded/keys.length*100)+'%';res()},undefined,e=>rej(k))))).then(rs=>{const bad=rs.map((r,i)=>r.status==='rejected'?keys[i]:null).filter(Boolean);if(bad.length){$('go').textContent='فشل تحميل: '+bad.join('، ');return}build();$('go').disabled=false;$('go').textContent='ابدأ المعركة'});
 let water,wpos,player;const enemies=[],balls=[],eballs=[],parts=[];
 const FACE={me:0,small:0,med:0,large:0,ghost:0};
 function build(){
