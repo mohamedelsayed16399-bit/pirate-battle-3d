@@ -152,12 +152,13 @@ requestAnimationFrame(frame);
 window.G={s:S,start,SV,pauseGame,resumeGame,toMenu,step(n,d=.05){for(let i=0;i<n;i++)update(d)},joy(x,z){jx=x;jz=z},god(){S.god=true},volley,boost,jump(w){S.wave=w-1;S.queue=null;for(const e of enemies)scene.remove(e.m);enemies.length=0;spawnWave()},pick(){const b=document.querySelector('.card');if(b)b.click()},info(){return JSON.stringify({st:S.state,w:S.wave,sc:S.score,k:S.kills,hp:Math.round(S.hp),en:enemies.length,q:S.queue&&S.queue.length})}};
 </script><!-- muse-fix: localStorage export/import -->
 <div style="margin:12px;text-align:center">
- <button onclick="museExportLS()">تصدير البيانات</button>
- <label style="cursor:pointer">استيراد <input type="file" accept=".json" style="display:none" onchange="museImportLS(this)"></label>
+ <button onclick="museExportLS()" style="min-height:44px;padding:10px 16px">تصدير البيانات</button>
+ <label style="cursor:pointer;display:inline-block;min-height:44px;line-height:44px;padding:0 12px">استيراد <input type="file" accept=".json" style="display:none" onchange="museImportLS(this)"></label>
 </div>
 <script>
 function museExportLS(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
-function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);Object.keys(d).forEach(function(k){localStorage.setItem(k,d[k]);});location.reload();}catch(e){alert('ملف غير صالح');}};r.readAsText(f);}
+function museToast(msg){var t=document.getElementById('muse-toast');if(!t){t=document.createElement('div');t.id='muse-toast';t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 18px;border-radius:10px;font-size:15px;z-index:9999;max-width:90vw;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.4)';document.body.appendChild(t);}t.textContent=msg;t.style.display='block';clearTimeout(t._tm);t._tm=setTimeout(function(){t.style.display='none';},3000);}
+function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||typeof d!=='object'||Array.isArray(d))throw new Error('bad shape');var keys=Object.keys(d);if(!keys.length)throw new Error('empty');keys.forEach(function(k){if(typeof d[k]!=='string')throw new Error('bad value');});keys.forEach(function(k){try{localStorage.setItem(k,d[k]);}catch(e){}});location.reload();}catch(e){museToast('ملف غير صالح');inp.value='';}};r.onerror=function(){museToast('ملف غير صالح');inp.value='';};r.readAsText(f);}
 </script>
 <script>
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }

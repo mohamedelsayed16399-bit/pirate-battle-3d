@@ -3,7 +3,7 @@
 // (Three.js 0.160.0) بتتخزن runtime بعد أول تحميل وتتقدم cache-first بعد كده،
 // فاللعبة تشتغل أوفلاين بعد أول مرة. أول مرة يحتاج إنترنت.
 // إصلاح 2026-12-06: إضافة تخزين runtime للـCDN (كان الأوفلاين بيفشل رغم ادعاء PWA) + رفع إصدار الكاش.
-const CACHE = 'pirate-battle-3d-v6';
+const CACHE = 'pirate-battle-3d-v7';
 const CDN_CACHE = 'pirate-battle-3d-cdn-v1';
 const KEEP = [CACHE, CDN_CACHE];
 const CORE = ['./', './index.html', './models/ship_pirate_medium.glb', './models/ship_small.glb', './models/ship_medium.glb', './models/ship_pirate_large.glb', './models/ship_ghost.glb', './models/rocks_a.glb', './models/rocks_b.glb', './models/rocks_c.glb', './models/palm_bend.glb', './models/patch_sand.glb', './models/tower_complete_small.glb'];
